@@ -44,7 +44,8 @@
         - [urls.py](catalog/urls.py)
         - [views.py](catalog/views.py)
         - [media](media)
-    - [blog](blog/templates/blog)
+    - [users](users)
+    - [mailing_service](mailing_service) - сервис рассылки сообщений
       
 - [requirements.txt](requirements.txt)
 - [README.md](README.md)

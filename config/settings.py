@@ -11,10 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
-from dotenv import load_dotenv
 from pathlib import Path
 
-from django.conf.global_settings import STATICFILES_DIRS, EMAIL_HOST, LOGIN_URL
+from dotenv import load_dotenv
 
 load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -42,8 +41,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "catalog",
-    "blog",
     "users",
+    "mailing_service",
 ]
 
 MIDDLEWARE = [
@@ -61,10 +60,11 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
+                "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
@@ -115,11 +115,13 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+# TIME_ZONE = "UTC"
 
-USE_I18N = True
+TIME_ZONE = "Europe/Moscow"
 
-USE_TZ = True
+# USE_I18N = True
+
+# USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
@@ -128,6 +130,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 STATICFILES_DIRS = (BASE_DIR / "static",)
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -143,12 +146,12 @@ AUTH_USER_MODEL = "users.User"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
-EMAIL_HOST = os.getenv('MAIL_EMAIL_HOST')
-EMAIL_PORT = os.getenv('MAIL_EMAIL_PORT')
+EMAIL_HOST = os.getenv("MAIL_EMAIL_HOST")
+EMAIL_PORT = os.getenv("MAIL_EMAIL_PORT")
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
-EMAIL_HOST_PASSWORD = os.getenv('MAIL_EMAIL_HOST_PASSWORD')
-EMAIL_HOST_USER = os.getenv('MAIL_EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv("MAIL_EMAIL_HOST_PASSWORD")
+EMAIL_HOST_USER = os.getenv("MAIL_EMAIL_HOST_USER")
 
 LOGIN_URL = "users:login"
 
@@ -157,7 +160,6 @@ if CACHE_ENABLED:
     CACHES = {
         "default": {
             "BACKEND": "django.core.cache.backends.redis.RedisCache",
-            "LOCATION": "redis://127.0.0.1:6379/1"
+            "LOCATION": "redis://127.0.0.1:6379/1",
         }
     }
-

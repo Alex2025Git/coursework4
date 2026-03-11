@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+         <style>
+        h1 { color: #333; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .button-group { margin-bottom: 20px; }
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #228B22;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+<div class="button-group">
+    <h1>Список получателей</h1>
+
+        <a href="{% url 'mailing_service:client_create' %}" class="button">Добавить клиента</a>
+    </div>
+    {% if clients %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО</th>
+                <th>Email</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients %}
+            <tr>
+                <td>{{ client.id }}</td>
+                <td>{{ client.full_name }}</td>
+                <td>{{ client.email }}</td>
+                <td>
+                    {% if mailing.owner == user or user.is_staff %}
+                        <a href="{% url 'mailing_service:client_update' client.pk %}" class="btn btn-sm btn-warning">Изменить</a>
+                        <a href="{% url 'mailing_service:client_delete' client.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    {% endif %}
+
+
+
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Нет клиентов для отображения.</p>
+    {% endif %}
+
+{% endblock %}
