@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row col-12 justify-content-center mt-4 m-0">
+    <div class="rounded-4 shadow bg-success-subtle col-3 m-4 p-4 position-relative">
+        <div class="row text-center">
+            <h1 class="modal-title fs-5 pb-5">Всего рассылок</h1>
+        </div>
+        <div class="modal-body py-0 position-absolute bottom-0 start-50 translate-middle-x">
+            <strong><p class="mb-4">{{ total_mailings }}</p></strong>
+        </div>
+    </div>
+    <div class="rounded-4 shadow bg-success-subtle col-3 m-4 p-4 position-relative">
+        <div class="row text-center">
+            <h1 class="modal-title fs-5 pb-5">Всего активных рассылок</h1>
+        </div>
+        <div class="modal-body py-0 text-center position-absolute bottom-0 start-50 translate-middle-x">
+            <strong><p class="mb-4">{{ active_mailings }}</p></strong>
+        </div>
+    </div>
+    <div class="rounded-4 shadow bg-success-subtle col-3 m-4 p-4 position-relative">
+        <div class="row text-center">
+            <h1 class="modal-title fs-5 pb-5">Всего уникальных получателей</h1>
+        </div>
+        <div class="modal-body py-0 text-center position-absolute bottom-0 start-50 translate-middle-x">
+            <strong><p class="mb-4">{{ unique_clients }}</p></strong>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

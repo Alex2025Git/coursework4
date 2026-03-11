@@ -1,6 +1,7 @@
+from django.core.cache import cache
+
 from catalog.models import Category, Product
 from config.settings import CACHE_ENABLED
-from django.core.cache import cache
 
 
 def get_category_from_cache():
@@ -22,7 +23,7 @@ def get_product_list_from_cache(category_id):
 
     if not CACHE_ENABLED:
         return Product.objects.filter(category_id=category_id)
-    key = f'product_list_{category_id}'
+    key = f"product_list_{category_id}"
     queryset = cache.get(key)
     if queryset is not None:
         return queryset
@@ -36,7 +37,7 @@ def get_product_from_cache(pk):
 
     if not CACHE_ENABLED:
         return Product.objects.filter(pk=pk)
-    key = f'product_{pk}'
+    key = f"product_{pk}"
     queryset = cache.get(key)
     if queryset is not None:
         return queryset

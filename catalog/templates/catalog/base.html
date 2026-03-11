@@ -10,6 +10,7 @@
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
 </head>
 <body>
+
 <div class="row g-0">
     <div class="col-2">
         <!--Меню-->
@@ -28,7 +29,15 @@
             <div class="col-7">
                 {% block content %}
                 {% endblock %}
+             {% if 'Главная' == request.path|get_heading:request %}
             </div>
+            <div class="container text-center mt-5">
+                <h4>Попробуйте удобный сервис для рассылки сообщений: </h4>
+                 <hr class="my-3 border-0"/>
+                <a type="button" class="btn btn-outline-success btn-lg"
+                   href="{% url 'mailing_service:index' %}" role="button">Перейти</a>
+            </div>
+            {% endif %}
         </div>
     </div>
 </div>
